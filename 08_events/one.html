@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html Events </title>
+</head>
+<body style="background-color: #414141; color: aliceblue;">
+    <h2>Amazing image</h2>
+    <div >
+        <ul id="images">
+            <li><img width="200px" id="photoshop" src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="photoshop"></li>
+            <li><img width="200px" id="japan" src="https://images.pexels.com/photos/3532553/pexels-photo-3532553.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="river" src="https://images.pexels.com/photos/3532551/pexels-photo-3532551.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="owl" src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="" ></li>
+            <li><img width="200px" id="prayer" src="https://images.pexels.com/photos/2522671/pexels-photo-2522671.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+   </div>
+</body>
+<script>
+/*
+  Different ways to use onclick event 
+  1.  directly in html , alt ke badd onclick laga do 
+      Ex:   <li><img width="200px" id="owl" src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""  onclick = " alert('Owl Clicked')"></li>  
+
+      Problems:
+HTML and JavaScript are mixed together.
+Difficult to maintain when your project becomes large.
+Not ideal for separating responsibilities.
+Harder to manage multiple event handlers.
+
+
+  2. get the element by id
+  
+  document.getElementById('owl').onclick = function(){
+        alert('owl clicked')
+    }
+
+    This is better because JavaScript and HTML are separated.
+But there is one major limitation:
+You can assign only one handler using the onclick property.
+
+document.getElementById('owl').onclick = function() {
+    console.log('First function');
+};
+document.getElementById('owl').onclick = function() {
+    console.log('Second function');
+};
+What happens?
+Only Second function executes because the second assignment replaces the first one.
+So using 2nd will give less features to use 
+
+
+   3. Using Event listner      
+   document.querySelector('owl').addEventListener('click', () =>{
+  })   This is better
+
+  Why is this better?
+Reason 1: Multiple event handlers
+You can attach multiple functions to the same event.
+EXAMPLE: 
+const owl = document.getElementById('owl');
+
+owl.addEventListener('click', function() {
+    console.log('First function');
+});
+owl.addEventListener('click', function() {
+    console.log('Second function');
+});
+owl.addEventListener('click', function() {
+    console.log('Third function');
+});
+On clicking the owl, all three functions execute.
+
+Reason 2: Supports different event types
+You can easily listen for different events: click, mouseover, mouseout
+*/
+
+
+  document.querySelector('#owl').addEventListener('click', () =>{
+    console.log()
+  })
+
+
+</script>
+</html>
+
+
+<!-- 
+    // document.getElementById('owl').onclick = function(){
+    //     alert("owl clicked")
+    // }
+
+     // attachEvent()  -> in place of addEventListener
+    // jQuery - on  -> .on ka use krte the 
+
+    // type, timestamp, defaultPrevented
+    // target, toElement, srcElement, currentTarget,
+    // Position events: clientX, clientY, screenX, screenY
+    // altkey, ctrlkey, shiftkey, keyCode
+    ==> Asked in interview kii ek div banao jaha pr jaab bhi kisi place pr click kre tohh position bataye, yaaa fir jiss positon pr click waha ek circle banao, yaa fir click ka time batao. Then all these events properties are used.
+
+    -->
+------------------------------------------------------------
+    <!--
+    document.getElementById('abc').addEventListener('click' , () => {} , false)  # NOTE: yee false bhi syntax mein include rhta hai 
+
+// yee last parameter false kyu
+
+The false in addEventListener() is related to Event Capturing and Event Bubbling.
+The third parameter of addEventListener() is called useCapture.
+false = Event Bubbling (default).
+true = Event Capturing.
+Important: If you don't provide the third parameter, JavaScript uses false by default.
+
+Example: 
+    // document.getElementById('images').addEventListener('click', function(e){
+    //     console.log("clicked inside the ul");
+    // }, false)
+
+    // document.getElementById('owl').addEventListener('click', function(e){
+    //     console.log("owl clicked");
+    //     e.stopPropagation()
+    // }, false)
+    
+=> when owl pr click krnge then in console owl clicked aayega
+  and when ul ke andar kahi bhi click krnge toh clicked inside the ul show hoga
+
+  But the prblm is that kii owl is inside the images(ul) then after clicking the owl ky aayega =>  clicked inside the ul or owl clicked
+
+  owl ke alawa kisi or pr click krnge taab tohh => clicked inside the ul yahi aayega 
+
+So here comes the concept of events propogation(event bubbling or event capturing)
+
+In JavaScript, Event Bubbling and Event Capturing are two ways an event travels through the HTML DOM tree when an event occurs.
+
+Example:  
+   <div id="grandparent">
+    <div id="parent">
+        <button id="child">Click Me</button>
+        </div>
+    </div>
+
+Suppose you click the button.
+The click event doesn't just happen on the button. It can also travel through its parent and grandparent elements.
+
+Event Bubbling means the event travels from the innermost element (the element you clicked) towards its outermost parent elements.
+In simple words: Child → Parent → Grandparent.
+
+Ex: 
+ document.getElementById('grandparent')
+    .addEventListener('click', () => {
+        console.log('Grandparent');
+    });
+
+document.getElementById('parent')
+    .addEventListener('click', () => {
+        console.log('Parent');
+    });
+
+document.getElementById('child')
+    .addEventListener('click', () => {
+        console.log('Child');
+    });
+
+When you click the button, the output is:
+    Child
+    Parent
+    Grandparent
+ This happens because event bubbling is the default behaviour for click events.
+
+ Event Capturing means the event travels from the outermost parent element towards the innermost element (the element you clicked).(here 3rd parameter is true )
+In simple words: Grandparent → Parent → Child.
+Example:  
+document.getElementById('grandparent')
+    .addEventListener('click', () => {
+        console.log('Grandparent');
+    }, true);
+
+document.getElementById('parent')
+    .addEventListener('click', () => {
+        console.log('Parent');
+    }, true);
+
+document.getElementById('child')
+    .addEventListener('click', () => {
+        console.log('Child');
+    }, true);
+
+When you click the button, the output is:
+    Grandparent
+    Parent
+    Child
+
+Notice the true in addEventListener().
+It enables event capturing for that listener.
+
+
+Event Bubbling
+- child to parent 
+- bottom to top
+- uses false
+- default for click events
+
+Event Capturing 
+- parent to child
+- top to bottom
+- uses true
+- must be enabled
+
+-->
+------------------------------------------------------------
+<!-- 
+    // document.getElementById('owl').addEventListener('click',function(e){
+    //    console.log("owl clicked");
+    //    e.stopPropagation() => many times we want kii events propogate na ho then use this . Example: want only owl clicked 
+    // }, false)
+   
+    document.getElementById('google').addEventListner('click' => (e){
+   console.log("google clicked")  => mai chahta hu kii click krne pr google open na ho then use preventDefault() method 
+   
+   e.preventDefault()
+    },false)
+    
+    ------------------------------------------------------------
+
+    target refers to the HTML element that triggered an event.
+
+document.querySelector('#images').addEventListener('click' , function(e){
+console.log(e.target)
+},false)
+        #output:  now since we have used target property so when we click the 1st image output will be the element that we have triggered like 1st image => img width="200px" id="photoshop" src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="photoshop">. yee haame milega console mein .
+
+ How it is used in project? 
+ Suppose we want sometime kii jiss image pr hm click kre wo delete/remove ho jye. Tohh target se haame wo element mil gya aab using remove property we will remove it. but the problem is that kii jaise abhi all mages are in list , bullet points mein hai when we remove it image tohh remove ho jayega byt bullet points rahh jayega and we want kii bulletpoints bhi haate for that we will get the parent node of that image which is a list . All the images are present in list <li>....</li>
+So for that 
+e.target.parentNode and then remove it 
+EXAMPLE:
+document.querySelector('#images').addEventListener('click' , function(e){
+console.log(e.target.parentNode)
+let removeit = e.target.parentNode
+removeIt.remove()
+},false)
+
+But the prbl is that since images is the id used for the ul which contains all the images and google link so in above example we have selected the ul and when we click on any where we will get the parentnode and then it will get remove . jaise agr hmne kisi image pr click kiya then we will the the parent node of that image and then wo remove ho jayega but agr hamne image ke alawa kahi or click kiya then sara iamges and everthing will get removed.
+Reason is simple:  when we click anywhere esle we will get the parent node of that which is the ul , so abb wo ul ko remove kr dega which leads to remove everything. 
+So agr mujh sirf mages delete krwani hai tohh hm condition (checks) use kr lnge 
+
+ tagName is a property used to get the HTML tag name of an element.
+
+For example, it tells you whether an element is a BUTTON, IMG, DIV, P, INPUT, etc.
+
+    document.querySelector('#images').addEventListener('click', function(e){
+        console.log(e.target.tagName);  // IMG(when we click on the image), LI(list item when we will click other then the images)
+        if (e.target.tagName === 'IMG') { 
+            console.log(e.target.id);
+            let removeIt = e.target.parentNode
+            removeIt.remove()
+        }
+    
+        
+    })
+
+
+-->
+
