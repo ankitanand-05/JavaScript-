@@ -74,7 +74,7 @@ owl.addEventListener('click', function() {
 On clicking the owl, all three functions execute.
 
 Reason 2: Supports different event types
-You can easily listen for different events: click, mouseover, mouseout
+You can easily listen for different events: click, mousehover, mouseout
 */
 
 
@@ -233,7 +233,7 @@ console.log(e.target)
         #output:  now since we have used target property so when we click the 1st image output will be the element that we have triggered like 1st image => img width="200px" id="photoshop" src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="photoshop">. yee haame milega console mein .
 
  How it is used in project? 
- Suppose we want sometime kii jiss image pr hm click kre wo delete/remove ho jye. Tohh target se haame wo element mil gya aab using remove property we will remove it. but the problem is that kii jaise abhi all mages are in list , bullet points mein hai when we remove it image tohh remove ho jayega byt bullet points rahh jayega and we want kii bulletpoints bhi haate for that we will get the parent node of that image which is a list . All the images are present in list <li>....</li>
+ Suppose we want sometime kii jiss image pr hm click kre wo delete/remove ho jye. Tohh target se haame wo element mil gya aab using remove property we will remove it. but the problem is that kii jaise abhi all images are in list , bullet points mein hai when we remove it image tohh remove ho jayega but bullet points rahh jayega and we want kii bulletpoints bhi haate for that we will get the parent node of that image which is a list . All the images are present in list <li>....</li>
 So for that 
 e.target.parentNode and then remove it 
 EXAMPLE:
@@ -243,9 +243,9 @@ let removeit = e.target.parentNode
 removeIt.remove()
 },false)
 
-But the prbl is that since images is the id used for the ul which contains all the images and google link so in above example we have selected the ul and when we click on any where we will get the parentnode and then it will get remove . jaise agr hmne kisi image pr click kiya then we will the the parent node of that image and then wo remove ho jayega but agr hamne image ke alawa kahi or click kiya then sara iamges and everthing will get removed.
+But the prbl is that since images is the id used for the ul which contains all the images and google link so in above example we have selected the ul and when we click on any where we will get the parentnode and then it will get remove . jaise agr hmne kisi image pr click kiya then we will the the parent node of that image and then wo remove ho jayega but agr hamne image ke alawa kahi or click kiya then sara images and everthing will get removed.
 Reason is simple:  when we click anywhere esle we will get the parent node of that which is the ul , so abb wo ul ko remove kr dega which leads to remove everything. 
-So agr mujh sirf mages delete krwani hai tohh hm condition (checks) use kr lnge 
+So agr mujh sirf images delete krwani hai tohh hm condition (checks) use kr lnge 
 
  tagName is a property used to get the HTML tag name of an element.
 
