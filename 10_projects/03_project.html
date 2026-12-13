@@ -1,0 +1,90 @@
+
+<!--
+// A random automatically background color changing when we click on start button And
+//it should stop while clicking on stop button
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project-1</title>
+
+</head>
+<body>
+    <h1> Start should change the background color every second </h1>
+    <button id = "start"> Start</button> 
+    <button id = "stop"> Stop</button> 
+    <script>
+
+// Generate random colour 
+
+/*
+ As we color contain hexcode like #FF0000 something like this
+ So we will concatenate with # do generate it 
+ Ex:  # + F = #F
+     #F + 1 = #F1 .....and so on to make a random hexcode   
+    Math.random() will give one value 
+    since we need 6 value and Math.random give only one value at a time therefore we will loop it to generate the 6 value
+
+    As we know hex code contains number from 0 to 9 and A to F, Math.random() can generate only numberic. 
+
+    const hex= "0123456789ABCDEF";  -> Hmm Math.random() se koi index generate krwange, and uss index pr ke value ko concatinate kr dnge
+
+    let color = "#";
+    for(let i =0; i<6; i++){
+    since haame index 0 to 15 generate krn haii tohh 2 option hai 1st ki 15 add kr do Math.random mein beacuse wo [0,1)  ke bich ka no. sirf generate krt h  yaa fir 2nd option hai kii 15 multiply kr do 
+    and at last .floor() kr dena to get the integer
+
+
+    Math.floor(Math.random() * 15) ==> yee index hai , so 
+    }
+
+    for(let i = 0; i,6; i++){
+    color += hex[Math.floor(Math.random() * 15)]
+    }
+    so since after clicking on the start button yee hona chahiye so make it inside the function and use it on the eventListener of Start button
+
+    const randomcolor = function(){
+    const hex = "0123456789ABCDEF";
+    let color = "#";
+    for(let i=0; i<6; i++){
+    color +=  hex[Math.floor(Math.random() * 15)];
+    }
+    return color;
+    }
+ now abb esko start button mein eventListener mein laga do
+
+ const ChangeBgcolor = document.querySelector("#start").addEventListener
+*/
+ 
+  const randomcolor = function(){
+    const hex = "0123456789ABCDEF";
+    let color = "#";
+    for(let i=0; i<6; i++){
+    color +=  hex[Math.floor(Math.random() * 15)];
+    }
+    return color;
+    }
+
+    let intervalId;
+const startChangingColor = () => {
+     intervalId =  setInterval(changeBgcolor,1000);
+
+ function changeBgcolor (){
+     document.body.style.backgroundColor = randomcolor();
+ }
+};
+const stopChangingColor = () => {
+   //  clearInterval(changeBgcolor); --> if direclty used then it won't stop the interval. 
+   clearInterval(intervalId);
+};
+
+
+document.querySelector("#start").addEventListener('click' , startChangingColor);
+document.querySelector("#stop").addEventListener('click' , stopChangingColor);
+
+    </script>
+</body>
+</html>

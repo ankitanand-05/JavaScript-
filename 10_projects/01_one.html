@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Chai aur code </h1>
+    <button id="stop"> Stop </button>
+</body>
+<script>
+    /*
+            setTimeout() and setInterval() are two asynchronous timer functions used to execute code after a certain amount of time.
+
+Both are provided by the JavaScript environment (browser or Node.js).
+
+1. setTimeout()
+setTimeout() executes a function only once after a specified delay.
+syntax:
+    setTimeout(function, delay);
+
+    - function: Code you want to execute.
+    - delay: Time in milliseconds.
+
+    
+        2. setInterval()
+setInterval() executes a function repeatedly after a fixed time interval until it is stopped.
+syntax:  setInterval(function, delay);
+
+NOTE-1:  in setTimeOut() --> code ek hi baar execute hota hai 
+
+  setInterval()  ->  code baar baar execute hoga after given interval. 
+
+NOTE-2:   In this. function is called as handler and  if this function is made at other place and if we have to handle it in timer function we will just give the refrence of the functioj to the timer function, we will not execute it.
+
+Ex:  
+  const greet = function(){
+  console.log("Hello Ankit");
+  }
+     we will just give it's refrence ==> greet ,  not  greet()
+
+    setTimeout(greet, 2000)
+
+    greet() -->. it means greet function execution.
+
+    */
+
+//     const greet = function(){
+//        console.log("Ankit");
+//     }
+// setTimeout(greet , 2000 )
+
+
+    // change the h1 from Chai aur code to Best js series
+    
+  const changeText = function() {
+    document.querySelector("h1").innerHTML= "Best js series"
+  }
+setTimeout(changeText, 2000) // h1 will get changed 
+    
+/*
+   use of all these 
+While using the website we get the pop of ads wagera after some time interval those are due to all these.
+*/
+
+/*
+  There are so mau time when we want kii kuch time baad function execute ho ,then we use setTimeout()
+  But there are also conditions when we want kii due to some reason wo timer function execute na ho 
+  
+  For that :  clearTimeout() is used
+  clearTimeout(changeText)
+*/
+
+/*
+  Use : 
+
+  At starting h1 is: Chai aur code
+  after 2 sec h1 will become:  Best js series
+
+  But we want ki if we click on stop button then h1 change na ho . For that jo setTimer function hamne lagaya hai usse stop krna hoga. 
+
+document.querySelector('#stop').addEventListner('click' , ()=> {
+clearTimeout(changeText);
+})
+*/
+
+/*
+NOTE:   
+   const greet = function(){
+     console.log(" Ankit")
+     }
+     setInterval(greet, 1000); 
+     clearInterval(greet);  
+
+  Yaha pr clearInterval()  will not stop the interval, 
+
+Why doesn't it work?
+Because setInterval() returns a timer ID, not the callback function.
+- greet → Reference to the callback function.
+- setInterval(greet, 1000) → Returns a timer ID.
+- clearInterval() → Needs that timer ID to stop the interval.
+
+const greet = function() {
+    console.log("Ankit");
+};
+
+const intervalId = setInterval(greet, 1000);
+
+clearInterval(intervalId);
+
+One important thing to remember
+setInterval() and setTimeout() return timer IDs.
+- clearInterval(timerId) stops an interval.
+- clearTimeout(timerId) cancels a timeout.
+*/
+</script>
+</html>
