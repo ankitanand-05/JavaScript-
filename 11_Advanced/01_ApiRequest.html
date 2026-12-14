@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style=" background-color: #212121;">
+    <script>
+
+ /*
+
+API is a medium through which two systems can communicate. Like b/w frontend and backend. 
+ my frontend & my backend, my frontend and your backend, your frontend and my backend, your frontend and your backend etc....
+
+ Api of my github:  https://api.github.com/users/ankitanand-05  => through this api we can get the basic data of my github profile(not all data)
+
+
+
+
+ */
+/*
+        What is XHR?
+XHR stands for XMLHttpRequest.
+Before the Fetch API was introduced, XHR is an object that was the primary way to make HTTP requests in JavaScript.
+// for object:   const xhr new XMLHttpRequest();
+
+ It allows you to send and receive data from a server asynchronously, meaning you can update parts of a webpage without having to reload the entire page.
+
+It is a built-in JavaScript object used to send HTTP requests to a server and receive data without reloading the webpage."Without reloading the webpage" means making changes to a webpage or getting new information without refreshing the entire page.
+
+Xhr is an AJAX technique. AJAX stands for Asynchronous JavaScript and XML.
+ It allows web pages to be updated asynchronously by exchanging small amounts of data with the server behind the scenes.
+  This means that it is possible to update parts of a web page, without reloading the whole page.
+
+ Ex:
+Suppose you are on Instagram.
+- You like a post.
+- The like count changes from 100 to 101.
+- The entire webpage does not refresh.
+- You remain on the same page.
+This is called updating a webpage without reloading it
+
+XHR allows this communication to happen asynchronously,
+ meaning JavaScript doesn't have to wait and freeze the entire webpage while the server responds.
+ Instead, it can continue executing other code while waiting for the server's response.
+
+
+
+Suppose you want to get information about a GitHub user, such as:
+- Username
+- Followers
+- Following
+- Profile picture
+- Repositories
+JavaScript sends a request to GitHub's server using XHR. The server sends back the data, and JavaScript uses that data.
+
+*/
+
+/*  
+    There are many properties of XHR object. Some of them are:
+    1. readyState: This property holds the  current status of the XMLHttpRequest. It can have values from 0 to 4, representing different stages of the request lifecycle.
+       like:
+             0 =>  means 	UNSENT	-> Client has been created. open() not called yet.
+            1.   	OPENED	               open() has been called.
+            2	  HEADERS_RECEIVED	   send() has been called, and headers and status are available.
+            3	  LOADING             	Downloading; responseText holds partial data.
+            4	  DONE	               The operation is complete.
+    
+----------------------------------------------------
+    2. onreadystatechange: This property holds a function that is called whenever the readyState property changes. It allows you to define what should happen at each stage of the request lifecycle.
+
+
+*/
+
+/*      Important methods of XMLHttpRequest
+
+1.open()	Initializes a request. Specifies HTTP method (GET, POST) and URL. It prepares the request but does not send it yet.
+2.send()	Sends the request to the server. For GET requests, you can call send()
+
+open() syntax:
+        xhr.open(method, URL, async);
+   
+        It accepts three parameters:
+        t accepts three parameters:
+    Parameter           	Meaning
+    method        	HTTP method (GET, POST, PUT, DELETE)
+    URL	            API URL or server address
+    async	      true for asynchronous, false for synchronous
+
+The third parameter is optional and defaults to true.
+
+Ex:  
+        xhr.open("GET", "https://api.github.com/users/ankitanand-05", true);  
+         
+        // abhi open() method call ho chuka hai, abhi request send nahi hui hai.
+  For GET requests, you can call send() without any arguments. 
+        xhr.send();
+
+        const requestUrl = "https://api.github.com/users/ankitanand-05";
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", requestUrl);
+        xhr.send();
+    
+        console.log(xhr.readyState); // 1 (OPENED) -> called ho chuka hai 
+
+*/
+
+/*
+  https://api.github.com/users/ankitanand-05  => gives github profile data of ankitanand-05 in JSON format.
+
+    {
+  "login": "ankitanand-05",
+  "id": 264753735,
+  "node_id": "U_kgDOD8fSRw",
+  "avatar_url": "https://avatars.githubusercontent.com/u/264753735?v=4",
+  "gravatar_id": "",
+  "url": "https://api.github.com/users/ankitanand-05",
+  "html_url": "https://github.com/ankitanand-05",
+  "followers_url": "https://api.github.com/users/ankitanand-05/followers",
+  "following_url": "https://api.github.com/users/ankitanand-05/following{/other_user}",
+  "gists_url": "https://api.github.com/users/ankitanand-05/gists{/gist_id}",
+  "starred_url": "https://api.github.com/users/ankitanand-05/starred{/owner}{/repo}",
+  "subscriptions_url": "https://api.github.com/users/ankitanand-05/subscriptions",
+  "organizations_url": "https://api.github.com/users/ankitanand-05/orgs",
+  "repos_url": "https://api.github.com/users/ankitanand-05/repos",
+  "events_url": "https://api.github.com/users/ankitanand-05/events{/privacy}",
+  "received_events_url": "https://api.github.com/users/ankitanand-05/received_events",
+  "type": "User",
+  "user_view_type": "public",
+  "site_admin": false,
+  "name": "Ankit Anand ",
+  "company": null,
+  "blog": "",
+  "location": null,
+  "email": null,
+  "hireable": null,
+  "bio": null,
+  "twitter_username": null,
+  "public_repos": 5,
+  "public_gists": 0,
+  "followers": 2,
+  "following": 1,
+  "created_at": "2026-03-01T06:58:53Z",
+  "updated_at": "2026-11-14T15:12:45Z"
+}
+*/ 
+
+/*
+        To get the above data we have to use onreadystatechange property of XHR object. 
+        And we know it holds a function.
+
+        const requestUrl = "https://api.github.com/users/ankitanand-05";
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", requestUrl);
+        
+        xhr.onreadystatechange = function () {
+       if (xhr.readyState === 4) {
+            console.log(this.responseText);
+            
+    }
+}
+    xhr.send();
+
+    NOTE:In AJAX, responseText is a read-only property of the XMLHttpRequest object that holds the response data sent back by a server as a plain text string
+ console.log(typeof this.responseText); // string
+
+   if we want the  followers of user github, 
+
+   const mygithub = this.responseText;
+   console.log(mygithub.followers);  // undefined, why undefined although followers is present in the data. followers: 2
+
+   This is because mygithub jo ki haame mila hai is a string, not an object. So we have to convert it into an object using JSON.parse() method.
+ So,
+ const data = JSON.parse(this.responseText); // now data is an object
+   console.log(mygithub.followers);  // # 2  now correct
+
+   To convert into number :  Number()
+        convert into string : String()
+*/
+    </script>
+</body>
+</html>
