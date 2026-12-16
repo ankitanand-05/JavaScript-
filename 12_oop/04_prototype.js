@@ -41,7 +41,9 @@ myHeros.heyHitesh()
 */
 
 /*
-            INHERITANCE
+            INHERITANCE 
+            
+            IN OBJECT NOT IN CLASS
 
    // inheritance
 
