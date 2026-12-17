@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React</title>
+</head>
+<body>
+    <button>Button</button>
+</body>
+<script>
+
+/*
+
+bind() in JavaScript
+In JavaScript, bind() is a method that allows us to permanently set the value of this for a function.
+
+In simple words:
+
+👉 bind() decides what this will refer to when a function is called, even if we call that function somewhere else.
+
+First understand the problem
+Consider this example:
+const user = {
+    username: "Ankit",
+
+    welcomeMessage: function() {
+        console.log(`Welcome ${this.username}`);
+    }
+};
+
+user.welcomeMessage();
+
+
+Output:
+Welcome Ankit
+
+
+Why?
+
+Because we called the function using user.welcomeMessage().
+
+So, inside the function:
+this = user
+
+Now let's see what happens when we store this function in another variable.
+
+const user = {
+    username: "Ankit",
+
+    welcomeMessage: function() {
+        console.log(`Welcome ${this.username}`);
+    }
+};
+
+const myFunction = user.welcomeMessage;
+
+myFunction();
+
+Output:
+Welcome undefined
+
+Why?
+
+Because now we are calling the function independently, not through the user object.
+
+Therefore, this no longer refers to user.
+
+We need bind() to solve this problem.
+
+
+Using bind()
+
+const myFunction = user.welcomeMessage.bind(user); // bind() is used
+
+const user = {
+    username: "Ankit",
+
+    welcomeMessage: function() {
+        console.log(`Welcome ${this.username}`);
+    }
+};
+
+const myFunction = user.welcomeMessage.bind(user);
+
+myFunction();
+
+Output:
+Welcome Ankit
+
+
+How does it work?
+
+Here:
+- user.welcomeMessage → Function.
+- .bind(user) → Sets this to the user object.
+- myFunction() → Calls the returned function.
+Even though we call myFunction() independently, this still refers to the user object.
+
+
+***************************************************
+
+class React {
+    constructor() {
+        this.library = "React";
+        this.server = "https://localhost:300";
+
+        document
+            .querySelector('button')
+            .addEventListener('click', this.handleClick.bind(this));
+    }
+
+    handleClick() {
+        console.log("button clicked");
+        console.log(this.server);
+    }
+}
+
+const app = new React();
+
+.bind(this) is used to preserve the correct value of this inside the handleClick() method.
+
+Step 1: Object creation
+When you use new React():
+1. A new object is created.
+2. The constructor gets executed.
+3. this inside the constructor refers to the newly created object (app).
+4. Two properties are assigned to that object.
+So internally, you can imagine:
+
+app = {
+    library: "React",
+    server: "https://localhost:300"
+}
+
+step 2: Event listener
+.addEventListener('click', this.handleClick.bind(this))
+
+Here, two things are happening:
+- this.handleClick refers to the method of your React object.
+- .bind(this) permanently creates a new function whose this is connected to your React object.
+Important: bind() does not immediately execute the function. It returns a new function.
+
+you click the button.
+Output:
+button clicked
+https://localhost:300
+
+Because .bind(this) makes sure that this inside handleClick() refers to your app object.
+
+
+What happens if you DON'T use bind(this)?
+
+document
+    .querySelector('button')
+    .addEventListener('click', this.handleClick);
+
+What happens?
+
+When you click the button:
+handleClick() {
+    console.log("button clicked");
+    console.log(this.server);
+}
+
+
+Output:
+button clicked
+undefined
+
+Why?
+
+Because when you pass a normal function as an event listener, the browser calls that function with this referring to the element on which the event occurred.
+
+In this case:
+this === buttonElement
+
+But your button element doesn't have a server property.
+
+Therefore:
+this.server // undefined
+
+Bind nahi lagaya toh this React object ko refer nahi karega. Event listener ke andar this button element ko refer karega.
+
+
+*/
+
+
+
+</script>
+</html>
